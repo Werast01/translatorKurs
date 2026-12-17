@@ -1,0 +1,24 @@
+' списки из 1, 2 и 4 элементов
+Dim a As Integer
+Dim b As Byte, c As Integer
+Dim d As Integer, e As Integer, f As Byte, i As Integer
+Dim j As Integer
+a = 1
+b = a + 2
+c = a + b - 3 + d
+d = a * b \ c Mod 5
+For i = 1 To 2
+    e = i
+Next For
+For i = 1 To 3
+    e = e + i
+    f = 1
+Next For
+For i = 1 To 4 Step 1
+    a = a + 1
+    b = 2
+    c = c - i
+    For j = 0 To 1
+        d = d + j
+    Next For
+Next For

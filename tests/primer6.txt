@@ -1,0 +1,11 @@
+' присваивания на границах типов и счётчик вне цикла - ошибок нет
+Dim a As Integer, b As Byte, i As Integer, j As Integer
+b = 0
+b = 255
+a = -32768
+for i = 1 to 3
+    for j = 1 to 3
+        a = a + i * j
+    next for
+next for
+i = 100

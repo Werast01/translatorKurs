@@ -1,0 +1,8 @@
+' граничные константы и шаг в скобках - ошибок нет
+Dim a As Integer, b As Byte, i As Integer
+a = 32767
+a = -32768
+b = 255
+for i = 10 to 1 step (-1)
+    a = a - i
+next for

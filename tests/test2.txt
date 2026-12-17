@@ -1,0 +1,5 @@
+' регистр букв, комментарии и пустые строки
+DIM Count As BYTE, total_2 As integer   ' описание
+
+
+count = (Count + 1) * 2 MOD 3 \ 4 * 5 - -7

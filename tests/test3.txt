@@ -1,0 +1,3 @@
+Dim x As Integer, very_long_identifier_name_12345 As Byte
+x = 70000 + 12abc
+x = x # 5 ; 3 @ 2

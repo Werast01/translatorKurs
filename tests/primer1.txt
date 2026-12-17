@@ -1,0 +1,4 @@
+Dim a As Integer, b As Integer
+Dim x As Byte
+x = a + b
+b = a + b

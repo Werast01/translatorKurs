@@ -1,0 +1,10 @@
+' операторы разного вида вперемешку
+Dim a As Integer, b As Byte, i As Integer
+a = a + b
+for i = a + b to a + b
+    b = a + b
+next for
+for i = a + b to a + b step a + b
+    a = a + b
+next for
+b = a + b

@@ -1,0 +1,2 @@
+Dim a As Integer
+a = 40000 + 1

@@ -1,0 +1,8 @@
+Dim a As Integer, b As Integer
+Dim i As Integer, j As Integer
+for i = a + b to a + b step a + b
+    for j = a + b to a + b
+        a = a + b
+    next for
+    b = a + b
+next for

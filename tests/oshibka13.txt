@@ -1,0 +1,8 @@
+Dim i As Integer, j As Integer
+for i = 1 to 3
+    for j = 1 to 3
+        for i = 1 to 2
+            j = j
+        next for
+    next for
+next for

@@ -1,0 +1,4 @@
+Dim a As Integer, i As Integer, b As Integer
+for i = a + b a + b
+    a = a + b
+next for
