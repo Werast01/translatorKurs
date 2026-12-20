@@ -15,7 +15,7 @@
 
     <HBox spacing="10.0" alignment="CENTER_LEFT">
         <Button text="Загрузить файл" onAction="#onLoad"/>
-        <Button text="Сохранить файл" onAction="#onSave"/>
+        <Button fx:id="saveButton" text="Сохранить байткод" onAction="#onSave"/>
         <Button text="Транслировать" onAction="#onTranslate"/>
         <Label fx:id="fileLabel" text="Файл не выбран"/>
     </HBox>

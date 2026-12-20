@@ -1,6 +1,7 @@
 package ru.kpr.translatorfinal;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.FileChooser;
@@ -22,11 +23,24 @@ public class MainController {
     @FXML
     private TextArea errorArea;   // ошибки
 
+    @FXML
+    private Button saveButton;
+
     private File file; // открытый файл
 
     @FXML
+    protected void initialize() {
+        // пока байткода нет, сохранять нечего
+        saveButton.disableProperty().bind(codeArea.textProperty().isEmpty());
+    }
+
+    @FXML
     protected void onLoad() {
-        File f = fileChooser("Загрузить программу").showOpenDialog(programArea.getScene().getWindow());
+        FileChooser chooser = fileChooser("Загрузить программу");
+        chooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Текстовые файлы (*.txt)", "*.txt"),
+                new FileChooser.ExtensionFilter("Все файлы", "*.*"));
+        File f = chooser.showOpenDialog(programArea.getScene().getWindow());
         if (f == null) return; // нажали «Отмена»
         try {
             String text = new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
@@ -42,14 +56,21 @@ public class MainController {
 
     @FXML
     protected void onSave() {
-        File f = fileChooser("Сохранить программу").showSaveDialog(programArea.getScene().getWindow());
-        if (f == null) return;
+        FileChooser chooser = fileChooser("Сохранить байткод");
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Файлы байткода (*.vbk)", "*.vbk"));
+        // предлагаем имя программы с расширением .vbk
+        String name = file == null ? "program" : file.getName().replaceFirst("\\.[^.]*$", "");
+        chooser.setInitialFileName(name + ".vbk");
+        File f = chooser.showSaveDialog(programArea.getScene().getWindow());
+        if (f != null) saveKod(f);
+    }
+
+    private void saveKod(File f) {
         try {
             // TextArea хранит переводы строк как \n, в файл пишем принятые в системе
-            String text = programArea.getText().replace("\n", System.lineSeparator());
+            String text = codeArea.getText().replace("\n", System.lineSeparator());
             Files.write(f.toPath(), text.getBytes(StandardCharsets.UTF_8));
-            errorArea.clear();
-            setFile(f);
+            errorArea.setText("Байткод сохранён: " + f.getPath());
         } catch (IOException e) {
             errorArea.setText("Не удалось сохранить файл: " + e.getMessage());
         }
@@ -77,13 +98,7 @@ public class MainController {
     private FileChooser fileChooser(String title) {
         FileChooser chooser = new FileChooser();
         chooser.setTitle(title);
-        chooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Текстовые файлы (*.txt)", "*.txt"),
-                new FileChooser.ExtensionFilter("Все файлы", "*.*"));
-        if (file != null) {
-            chooser.setInitialDirectory(file.getParentFile());
-            chooser.setInitialFileName(file.getName());
-        }
+        if (file != null) chooser.setInitialDirectory(file.getParentFile());
         return chooser;
     }
 
