@@ -1,0 +1,7 @@
+Dim a As Integer, b As Integer, i As Integer
+b = 2
+For i = b - 1 To b * 2
+    a = a + i
+    b = 3
+    a = a - 1
+Next For

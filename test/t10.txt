@@ -1,0 +1,5 @@
+Dim a As Integer, b As Byte
+a = 32767
+a = -32768
+b = 0
+b = 255

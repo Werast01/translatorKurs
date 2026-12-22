@@ -1,0 +1,3 @@
+Dim a As Integer, b As Integer
+b = 6
+a = -b \ 2 + 7 Mod 4

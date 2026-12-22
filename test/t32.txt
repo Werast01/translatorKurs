@@ -1,0 +1,5 @@
+Dim a As Integer, i As Integer
+For i = 1 To 5
+    a = a + i
+    i = 5
+Next For

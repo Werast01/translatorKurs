@@ -1,0 +1,3 @@
+Dim a As Integer
+Dim b As Byte, c As Integer
+a = 1

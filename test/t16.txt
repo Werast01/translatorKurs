@@ -1,0 +1,10 @@
+Dim a As Integer, i As Integer, j As Integer
+For i = 1 To 2
+    For j = 1 To 2
+        a = a + 1
+    Next For
+    a = a * 2
+    For j = 1 To 3
+        a = a + j
+    Next For
+Next For

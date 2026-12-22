@@ -1,0 +1,6 @@
+Dim a As Integer, i As Integer
+For i = 1 To 3
+    For i = 1 To 2
+        a = 1
+    Next For
+Next For

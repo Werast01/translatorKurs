@@ -1,0 +1,9 @@
+Dim s As Integer, i As Integer, j As Integer, k As Integer, n As Integer
+n = 3
+For i = 1 To n
+    For j = i To n
+        For k = n To 1 Step -1
+            s = s + i * j - k
+        Next For
+    Next For
+Next For

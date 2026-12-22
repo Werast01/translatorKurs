@@ -1,0 +1,2 @@
+Dim very_long_identifier_name_ As Byte
+very_long_identifier_name_ = 1
